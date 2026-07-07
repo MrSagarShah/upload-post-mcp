@@ -1,30 +1,48 @@
 # upload-post-mcp
 
-A local MCP (Model Context Protocol) server that lets Claude post to social media via [upload-post.com](https://www.upload-post.com/) — text, photos, and videos across 13 platforms: TikTok, Instagram, LinkedIn, YouTube, Facebook, X, Threads, Pinterest, Bluesky, Reddit, Discord, Telegram, and Google Business Profile.
+An MCP (Model Context Protocol) server that lets Claude — or any MCP client — post to social media via [upload-post.com](https://www.upload-post.com/): text, photos, and videos across **13 platforms**: TikTok, Instagram, LinkedIn, YouTube, Facebook, X, Threads, Pinterest, Bluesky, Reddit, Discord, Telegram, and Google Business Profile.
 
-## Setup
+Unlike scheduler-specific connectors (e.g. Buffer's), this publishes **directly** to your connected accounts — no Buffer subscription, and it covers platforms most connectors don't (TikTok video, YouTube, Reddit, Google Business), plus scheduling, queues, analytics, and Instagram comment/DM replies.
 
-1. **Get an API key**: create an account at [app.upload-post.com](https://app.upload-post.com), create a profile, connect your social accounts to it, and generate an API key (Settings → API Keys). Free tier: 10 uploads/month.
+## Quick start
 
-2. **Build** (already done if you're reading this locally):
+1. **Get an API key**: create an account at [app.upload-post.com](https://app.upload-post.com), create a *profile*, connect your social accounts to it, and generate an API key (Settings → API Keys). Free tier: 10 uploads/month.
 
-   ```bash
-   npm install && npm run build
-   ```
-
-3. **Register with Claude Code** (user scope — available in every project):
+2. **Add to Claude Code**:
 
    ```bash
    claude mcp add upload-post --scope user \
      --env UPLOAD_POST_API_KEY=YOUR_KEY_HERE \
-     -- node /Users/sagar/Desktop/projects/upload-post-mcp/dist/index.js
+     -- npx -y upload-post-mcp
    ```
 
-   To change the key later, edit the `upload-post` entry in `~/.claude.json` or re-run the command above.
+   **Claude Desktop** (`claude_desktop_config.json`):
 
-4. **Test**: in a new Claude Code session, ask Claude to run `verify_account`. It should return your account email and plan.
+   ```json
+   {
+     "mcpServers": {
+       "upload-post": {
+         "command": "npx",
+         "args": ["-y", "upload-post-mcp"],
+         "env": { "UPLOAD_POST_API_KEY": "YOUR_KEY_HERE" }
+       }
+     }
+   }
+   ```
 
-## Tools
+3. **Test**: ask Claude to *"verify my upload-post account"*. It should return your account email and plan. Then try *"post 'hello world' to my X account"*.
+
+### From source
+
+```bash
+git clone https://github.com/MrSagarShah/upload-post-mcp.git
+cd upload-post-mcp && npm install && npm run build
+claude mcp add upload-post --scope user \
+  --env UPLOAD_POST_API_KEY=YOUR_KEY_HERE \
+  -- node "$(pwd)/dist/index.js"
+```
+
+## Tools (17)
 
 | Tool | Purpose |
 |---|---|
@@ -41,12 +59,27 @@ A local MCP (Model Context Protocol) server that lets Claude post to social medi
 | `list_page_targets` | Facebook pages / LinkedIn org pages / Pinterest boards (for required IDs) |
 | `list_profiles` / `create_profile` / `generate_connect_link` | Manage upload-post profiles and link social accounts |
 
-All publish tools support `scheduled_date` + `timezone`, `add_to_queue`, `async_upload`, `first_comment`, and an `extra_params` passthrough for any platform-specific field in the [upload-post API docs](https://docs.upload-post.com/) (e.g. X polls, YouTube tags, Instagram REELS/STORIES, TikTok privacy).
+All publish tools support `scheduled_date` + `timezone`, `add_to_queue`, `async_upload`, `first_comment`, and an `extra_params` passthrough for any platform-specific field in the [upload-post API docs](https://docs.upload-post.com/) (X polls, YouTube tags/privacy, Instagram REELS/STORIES, TikTok privacy, and more).
+
+Scheduling runs on upload-post's servers — schedule posts and close your laptop; they publish on time.
 
 Publish calls send an `Idempotency-Key` automatically, so a retried request won't double-post.
+
+## Example prompts
+
+- *"Post 'We're hiring!' to my LinkedIn and X"*
+- *"Schedule this for Friday 9am New York time on LinkedIn"*
+- *"Post these three photos as an Instagram carousel with caption ..."*
+- *"Upload ~/Videos/demo.mp4 to YouTube as unlisted and TikTok"*
+- *"How did my last week's posts perform on X?"*
+- *"Reply to the latest comments on my Instagram reel"*
 
 ## Notes
 
 - The `user` argument on posting tools is your upload-post **profile** name (see `list_profiles`), not your account email.
 - Facebook needs `facebook_page_id`, Pinterest needs `pinterest_board_id`, Reddit needs `subreddit` — use `list_page_targets` to find IDs.
 - Media parameters accept either a local file path or a public `http(s)://` URL.
+
+## License
+
+[MIT](LICENSE)

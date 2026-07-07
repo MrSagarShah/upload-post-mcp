@@ -1,17 +1,50 @@
 {
   "name": "upload-post-mcp",
   "version": "0.1.0",
-  "description": "MCP server for upload-post.com — post text, photos, and videos to 13 social platforms from Claude",
+  "description": "MCP server for upload-post.com — post text, photos, and videos to 13 social platforms (X, LinkedIn, Instagram, TikTok, YouTube, Facebook, Threads, Pinterest, Bluesky, Reddit, Discord, Telegram, Google Business) from Claude and other MCP clients",
   "type": "module",
+  "license": "MIT",
+  "mcpName": "io.github.mrsagarshah/upload-post-mcp",
+  "author": "Sagar Shah",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/MrSagarShah/upload-post-mcp.git"
+  },
+  "homepage": "https://github.com/MrSagarShah/upload-post-mcp#readme",
+  "bugs": {
+    "url": "https://github.com/MrSagarShah/upload-post-mcp/issues"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "claude",
+    "social-media",
+    "upload-post",
+    "twitter",
+    "x",
+    "linkedin",
+    "instagram",
+    "tiktok",
+    "youtube",
+    "facebook",
+    "threads",
+    "pinterest",
+    "bluesky",
+    "reddit",
+    "scheduling"
+  ],
   "bin": {
     "upload-post-mcp": "dist/index.js"
   },
   "files": [
-    "dist"
+    "dist",
+    "README.md",
+    "LICENSE"
   ],
   "scripts": {
     "build": "tsc",
-    "start": "node dist/index.js"
+    "start": "node dist/index.js",
+    "prepublishOnly": "npm run build"
   },
   "engines": {
     "node": ">=18"

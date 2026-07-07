@@ -1,0 +1,29 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-09-29/server.schema.json",
+  "name": "io.github.mrsagarshah/upload-post-mcp",
+  "description": "Post text, photos, and videos to 13 social platforms (X, LinkedIn, Instagram, TikTok, YouTube, Facebook, Threads, Pinterest, Bluesky, Reddit, Discord, Telegram, Google Business) via upload-post.com",
+  "repository": {
+    "url": "https://github.com/MrSagarShah/upload-post-mcp",
+    "source": "github"
+  },
+  "version": "0.1.0",
+  "packages": [
+    {
+      "registryType": "npm",
+      "registryBaseUrl": "https://registry.npmjs.org",
+      "identifier": "upload-post-mcp",
+      "version": "0.1.0",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "UPLOAD_POST_API_KEY",
+          "description": "API key from app.upload-post.com (Settings → API Keys)",
+          "isRequired": true,
+          "isSecret": true
+        }
+      ]
+    }
+  ]
+}
