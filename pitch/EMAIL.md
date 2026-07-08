@@ -22,6 +22,8 @@ Two reasons I'm writing:
 
 **2. A proposal.** You've clearly invested in the agent ecosystem (hosted MCP, OAuth, the ChatGPT app, the viraloop/Larry skills). The Claude side — Anthropic's connector directory, Claude Agent Skills, Claude Code workflows — is where I've been living, and where I'd like to work with you rather than around you. Concretely, I could help with Claude-native skills and distribution, agency-style multi-profile workflows (the "one operator, many brands" case I use daily), or simply contribute the useful parts of my build (idempotent publishes, local-file multipart streaming, agent-legible error design) into your official connector.
 
+One product suggestion from building this: **third-party OAuth**. I've since deployed my connector as a hosted remote MCP (Cloudflare Workers, OAuth in front), and the only rough edge in onboarding is that users must manually copy an API key from your dashboard. If Upload-Post exposed a "Sign in with Upload-Post" OAuth flow for external integrations, connectors and tools like mine could onboard your users in one click — every integration built on you gets better, and you keep control of scopes and revocation.
+
 I've attached a one-page demo document with the full verification transcript. Happy to jump on a call, or just start with a PR — whichever is more useful to you.
 
 Best,

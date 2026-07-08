@@ -2,6 +2,7 @@ import type { AuthRequest, OAuthHelpers } from "@cloudflare/workers-oauth-provid
 
 // Swap for the affiliate-tracked link once the affiliate account is approved.
 const SIGNUP_URL = "https://app.upload-post.com";
+const API_KEYS_URL = "https://app.upload-post.com/api-keys";
 
 const STYLE = `
   body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; background: #f7f7f5;
@@ -77,18 +78,24 @@ function authorizePage(oauthReqInfo: AuthRequest, clientName: string, error?: st
   return page(
     "Connect Upload-Post",
     `<h1>Connect Upload-Post to ${clientName}</h1>
-     <p class="sub">Paste your upload-post API key to let ${clientName} post on your behalf.</p>
+     <p class="sub">One-time setup: link your Upload-Post account so ${clientName} can post on your behalf.</p>
      ${error ? `<div class="err">${error}</div>` : ""}
+     <ol style="line-height:1.9; font-size:14px; padding-left:20px; margin:0 0 4px">
+       <li><b>No account yet?</b> <a href="${SIGNUP_URL}" target="_blank">Create one free</a> (10 posts/month,
+           no card) and connect your social accounts to a <i>profile</i>.</li>
+       <li>Open your <a href="${API_KEYS_URL}" target="_blank">API Keys page</a> and click
+           <b>Generate&nbsp;API&nbsp;Key</b>.</li>
+       <li>Copy the key and paste it below — you won't need to do this again.</li>
+     </ol>
      <form method="post" action="/authorize">
        <input type="hidden" name="state" value="${state}">
        <label for="apiKey">Upload-Post API key</label>
        <input type="password" id="apiKey" name="apiKey" required placeholder="paste your API key"
               autocomplete="off">
-       <p class="hint">Don't have one? <a href="${SIGNUP_URL}" target="_blank">Create a free upload-post account</a>,
-       connect your social accounts, then generate a key under <b>API Keys</b>.</p>
        <button type="submit">Verify &amp; connect</button>
-       <p class="hint">The key is verified against upload-post, then stored encrypted. It is only used to
-       forward your requests. <a href="/privacy" target="_blank">Privacy</a></p>
+       <p class="hint">We check the key against upload-post before finishing, then store it encrypted — it's only
+       ever used to forward your own requests. Revoke anytime by disconnecting in Claude or rotating the key
+       in your dashboard. <a href="/privacy" target="_blank">Privacy</a></p>
      </form>`,
   );
 }
