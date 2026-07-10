@@ -4,6 +4,19 @@ An MCP (Model Context Protocol) server that lets Claude — or any MCP client �
 
 Unlike scheduler-specific connectors (e.g. Buffer's), this publishes **directly** to your connected accounts — no Buffer subscription, and it covers platforms most connectors don't (TikTok video, YouTube, Reddit, Google Business), plus scheduling, queues, analytics, and Instagram comment/DM replies.
 
+## 🚀 Try it in 2 minutes (no install)
+
+A hosted instance is live — connect it straight from your Claude settings:
+
+1. **claude.ai (web) / Claude Desktop / mobile**: Settings → **Connectors** → **Add custom connector**
+   - Name: `Upload-Post`
+   - URL: `https://upload-post-mcp.sgr-flutter.workers.dev/mcp`
+   - Leave the OAuth fields empty → **Add**
+2. Claude opens a consent page — paste your [upload-post API key](https://app.upload-post.com/api-keys) once (free account: 10 posts/month, no card)
+3. In a chat, try: *"verify my upload-post account"*, then *"post 'hello from Claude' to my X"*
+
+**Claude Code**: `claude mcp add --transport http upload-post https://upload-post-mcp.sgr-flutter.workers.dev/mcp`
+
 Ships in two flavors from this repo:
 
 | | Local (stdio) — repo root | Hosted (remote) — [`worker/`](worker/) |
