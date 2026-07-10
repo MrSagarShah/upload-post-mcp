@@ -1,5 +1,11 @@
 # upload-post-mcp
 
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+[![Node >= 18](https://img.shields.io/badge/node-%3E%3D18-brightgreen)](package.json)
+[![MCP](https://img.shields.io/badge/protocol-MCP-blueviolet)](https://modelcontextprotocol.io)
+[![Hosted on Cloudflare Workers](https://img.shields.io/badge/hosted-Cloudflare%20Workers-f38020)](https://upload-post-mcp.sgr-flutter.workers.dev)
+[![GitHub stars](https://img.shields.io/github/stars/MrSagarShah/upload-post-mcp?style=social)](https://github.com/MrSagarShah/upload-post-mcp/stargazers)
+
 An MCP (Model Context Protocol) server that lets Claude — or any MCP client — post to social media via [upload-post.com](https://www.upload-post.com/): text, photos, and videos across **13 platforms**: TikTok, Instagram, LinkedIn, YouTube, Facebook, X, Threads, Pinterest, Bluesky, Reddit, Discord, Telegram, and Google Business Profile.
 
 Unlike scheduler-specific connectors (e.g. Buffer's), this publishes **directly** to your connected accounts — no Buffer subscription, and it covers platforms most connectors don't (TikTok video, YouTube, Reddit, Google Business), plus scheduling, queues, analytics, and Instagram comment/DM replies.
@@ -101,7 +107,35 @@ Publish calls send an `Idempotency-Key` automatically, so a retried request won'
 
 - The `user` argument on posting tools is your upload-post **profile** name (see `list_profiles`), not your account email.
 - Facebook needs `facebook_page_id`, Pinterest needs `pinterest_board_id`, Reddit needs `subreddit` — use `list_page_targets` to find IDs.
-- Media parameters accept either a local file path or a public `http(s)://` URL.
+- Media parameters accept either a local file path or a public `http(s)://` URL (hosted connector: URLs only).
+
+## Troubleshooting
+
+| Symptom | Cause / fix |
+|---|---|
+| `401: Invalid API key format` | The key in your env/consent page is wrong or a placeholder — regenerate at [app.upload-post.com/api-keys](https://app.upload-post.com/api-keys). |
+| `429 — monthly quota exhausted` | Free tier is 10 uploads/month; the error includes your usage counters. Upgrade or wait for reset. |
+| "must be a public http(s) URL" (hosted) | The hosted connector can't read files on your machine. Use a public URL, or switch to the local connector for file uploads. |
+| Facebook/Pinterest/Reddit post rejected | Missing `facebook_page_id` / `pinterest_board_id` / `subreddit` — ask Claude to run `list_page_targets` first. |
+| Connector missing after adding in claude.ai | Enable it per-chat via the tools (sliders) menu, and check Settings → Connectors shows it as connected. |
+| Nothing posts to a platform | That platform isn't linked to the profile — ask Claude for a `generate_connect_link` and link it in the browser. |
+
+## Roadmap
+
+- [x] Local stdio connector (17 tools)
+- [x] Hosted remote connector — OAuth 2.1 + Streamable HTTP on Cloudflare Workers
+- [ ] npm package (`npx -y upload-post-mcp`)
+- [ ] Anthropic connector directory listing
+- [ ] LinkedIn document posts, auto-DM monitors, queue-settings tools
+- [ ] Managed tier: connect socials directly, no upload-post account needed
+
+## Contributing & support
+
+Issues and PRs welcome — [open an issue](https://github.com/MrSagarShah/upload-post-mcp/issues) for bugs or tool requests. For anything else: saumil@tempbutton.com.
+
+If this saved you time, a ⭐ helps others find it.
+
+> **Disclaimer**: community project, not affiliated with or endorsed by Upload-Post. Your API key is yours; the hosted instance stores it encrypted and only forwards your own requests ([privacy](https://upload-post-mcp.sgr-flutter.workers.dev/privacy)).
 
 ## License
 
